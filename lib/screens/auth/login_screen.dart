@@ -191,7 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 30),
-                // Footer credentials tip (extremely helpful for viva evaluation!)
+                // Footer credentials tip (extremely helpful for application review!)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(

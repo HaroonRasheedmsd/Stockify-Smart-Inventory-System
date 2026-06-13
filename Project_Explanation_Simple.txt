@@ -76,7 +76,7 @@ When a user clicks "Checkout" on the cart, three things must happen at the exact
 If the phone battery dies during step 2, the database would be corrupted. To fix this, we used an "SQLite Transaction". It ensures that either all 3 steps happen successfully, or none of them do. This makes the app professional and safe.
 
 STEP 7: FINAL TESTING
-We added "Seed Data". This means we wrote code so that the very first time the app is installed, it automatically creates fake products, customers, and suppliers. We did this so that when we present the app to our teachers during the viva, the app already has data inside it to demonstrate.
+We added "Seed Data". This means we wrote code so that the very first time the app is installed, it automatically creates fake products, customers, and suppliers. We did this so that when we present the app to our clients during the demonstration, the app already has data inside it to demonstrate.
 
 -------------------------------------------------------------------------------
 5. HOW THE APP RUNS (BEHIND THE SCENES)

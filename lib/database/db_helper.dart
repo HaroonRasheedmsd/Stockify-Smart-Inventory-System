@@ -68,7 +68,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Seed initial mock data for immediate UI rendering and Viva testing.
+    // Seed initial mock data for immediate UI rendering and testing.
     await _seedData(db);
   }
 
