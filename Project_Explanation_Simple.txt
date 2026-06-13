@@ -1,0 +1,95 @@
+SMART INVENTORY MANAGEMENT SYSTEM (STOCKIFY)
+A 5th Semester Mobile Application Development Project
+Developed by: Haroon & Arif
+
+-------------------------------------------------------------------------------
+1. WHAT IS THIS PROJECT?
+-------------------------------------------------------------------------------
+This project is an Android mobile application called "Stockify". It is an offline inventory management and Point of Sale (POS) system. 
+Imagine a shopkeeper who wants to track what items they have in their shop, who they are selling to, and who they are buying from. Usually, they use pen and paper or complex computer software. We built an app so they can do all of this right from their phone without needing the internet.
+
+-------------------------------------------------------------------------------
+2. WHAT TECHNOLOGIES DID WE USE AND WHY?
+-------------------------------------------------------------------------------
+We used four main technologies to build this app:
+
+1. Flutter (The UI Framework):
+Flutter is a tool made by Google. We used it because it lets us draw the buttons, screens, and lists very easily. It is famous for making apps that run very fast and look beautiful.
+
+2. Dart (The Programming Language):
+Dart is the language that Flutter uses. We wrote all our code (the logic of the app) in Dart. We chose it because it is Object-Oriented (like Java or C++), which we learned in our previous semesters, making it easy to create "Objects" like Products and Customers.
+
+3. SQLite (The Local Database):
+A database is where data is saved permanently. We used SQLite because it stores the data directly inside the phone's memory. We didn't use an online database like Firebase because we wanted the app to work 100% offline. SQLite uses tables and SQL queries (like SELECT, INSERT, UPDATE), which showed our teachers we know how to write real database queries.
+
+4. Provider (The State Manager):
+"State" means the current data the app is showing. If you sell a product, the quantity goes down. The Provider package automatically tells the screen to update the new quantity without the user having to refresh the page. We used it because it keeps our code clean and prevents the app from crashing.
+
+-------------------------------------------------------------------------------
+3. HOW IS THE CODE ORGANIZED? (THE FOLDER STRUCTURE)
+-------------------------------------------------------------------------------
+If you look inside the "lib" folder, you will see we organized our code into 5 main folders. This is called the MVC (Model-View-Controller) architecture:
+
+- "models": These files define what our data looks like. For example, the Product model says a product has a name, price, and barcode.
+- "database": This is where the SQLite code lives. The file "db_helper.dart" does all the hard work of creating tables and saving data to the phone.
+- "providers": These act as the middle-man. They ask the database for data and hold it in memory so the screens can use it.
+- "screens": These are the visual pages of the app (Dashboard, Login, Product List).
+- "widgets": These are reusable visual pieces. If we make a nice-looking blue button, we save it here so we can use it on multiple screens without rewriting the code.
+
+-------------------------------------------------------------------------------
+4. HOW WE BUILT THE PROJECT FROM START TO FINISH
+-------------------------------------------------------------------------------
+If we were explaining this to a beginner, here is exactly how we built it step by step:
+
+STEP 1: CREATING THE BLANK APP
+We opened our computer terminal and typed "flutter create stockify". This generated a basic empty app. We deleted the default code and set up our folder structure.
+
+STEP 2: DESIGNING THE DATABASE (THE MOST IMPORTANT PART)
+An inventory app is useless without data storage. We created "db_helper.dart". In this file, we wrote SQL code to create 7 tables:
+- products (for items in the shop)
+- customers (people we sell to)
+- suppliers (companies we buy from)
+- sales (the main receipt for a customer)
+- sale_items (the individual products on that receipt)
+- purchases (when we restock items from a supplier)
+- inventory_transactions (a history log that records every time stock goes UP or DOWN)
+
+We also wrote functions like "insertProduct" which takes a product from the app and saves it as a row in the SQLite table.
+
+STEP 3: MAKING THE DART MODELS
+We created Dart classes in the "models" folder. A class is a blueprint. We made a "Product" class with variables like "name" and "price". Because SQLite databases only understand Maps (key-value pairs like dictionaries), we wrote a function called "toMap()" to convert our Dart Object into something the database can save.
+
+STEP 4: CONNECTING THE UI TO THE DATA (PROVIDER)
+We created Provider files like "product_provider.dart". The job of this file is simple: when the app opens, it runs "fetchProducts()". It goes to the database, gets the list of products, and says "Hey screens, I have the data ready!"
+
+STEP 5: DRAWING THE SCREENS
+Once the data system was ready, we started drawing the app.
+- We made a Login screen. Right now, it checks if the user types "admin" and "admin123".
+- We made a Dashboard screen. This screen asks the database to add up all the sales using the SQL function "SELECT SUM(total)". It shows the total profit and alerts if any product stock is less than 10.
+- We made a Point of Sale (POS) screen. This is where the magic happens. The user can add items to a cart.
+
+STEP 6: HANDLING A COMPLEX SALE (ATOMIC TRANSACTIONS)
+When a user clicks "Checkout" on the cart, three things must happen at the exact same time:
+1. Save the receipt in the database.
+2. Reduce the quantity of the products sold.
+3. Log the history in the transactions table.
+If the phone battery dies during step 2, the database would be corrupted. To fix this, we used an "SQLite Transaction". It ensures that either all 3 steps happen successfully, or none of them do. This makes the app professional and safe.
+
+STEP 7: FINAL TESTING
+We added "Seed Data". This means we wrote code so that the very first time the app is installed, it automatically creates fake products, customers, and suppliers. We did this so that when we present the app to our teachers during the viva, the app already has data inside it to demonstrate.
+
+-------------------------------------------------------------------------------
+5. HOW THE APP RUNS (BEHIND THE SCENES)
+-------------------------------------------------------------------------------
+When a shopkeeper taps the app icon on their phone:
+1. The "main.dart" file starts. It wakes up all the Providers so they are ready to listen.
+2. The user sees the splash screen, then the Login screen.
+3. After logging in, they see the Dashboard. The Dashboard asks the ProductProvider for the stock count.
+4. The ProductProvider asks the db_helper for the data.
+5. The db_helper searches the SQLite file hidden deep in the phone's memory.
+6. The data travels all the way back to the Dashboard screen, which finally draws the numbers on the screen.
+
+-------------------------------------------------------------------------------
+CONCLUSION
+-------------------------------------------------------------------------------
+By building "Stockify", we learned how to connect a frontend UI (Flutter) to a backend local database (SQLite). We learned how to write complex SQL queries joining multiple tables, and we learned how to manage app memory using Provider so the app doesn't crash. It is a complete, working software solution for a real-world problem.
