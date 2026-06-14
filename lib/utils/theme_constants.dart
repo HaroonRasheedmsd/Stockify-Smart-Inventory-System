@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// making a class here
 class ThemeConstants {
   // Brand colors
   static const Color primaryColor = Color(0xFF6366F1); // Indigo

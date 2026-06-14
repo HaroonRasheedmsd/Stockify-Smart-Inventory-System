@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+// making a class here
 class CustomButton extends StatefulWidget {
-  final String text;
+  // declaring a string variable
+final String text;
   final VoidCallback onPressed;
   final bool isLoading;
   final bool isFullWidth;
@@ -22,6 +24,7 @@ class CustomButton extends StatefulWidget {
     this.isOutlined = false,
   }) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<CustomButton> createState() => _CustomButtonState();
 }
@@ -30,8 +33,10 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
+  // overriding the default behaviour
   @override
-  void initState() {
+  // this runs when the screen first loads
+void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
@@ -42,14 +47,18 @@ class _CustomButtonState extends State<CustomButton> with SingleTickerProviderSt
     );
   }
 
+  // overriding the default behaviour
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final buttonColor = widget.color ?? theme.primaryColor;
     final contentColor = widget.textColor ?? (widget.isOutlined ? buttonColor : Colors.white);

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 
+// making a class here
 class CustomTextField extends StatefulWidget {
-  final String label;
+  // declaring a string variable
+final String label;
   final String? hint;
   final IconData prefixIcon;
   final TextEditingController controller;
   final bool isPassword;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
-  final int maxLines;
+  // declaring an int variable
+final int maxLines;
   final VoidCallback? onTap;
   final bool readOnly;
   final Widget? suffixIcon;
@@ -28,6 +31,7 @@ class CustomTextField extends StatefulWidget {
     this.suffixIcon,
   }) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
 }
@@ -35,8 +39,11 @@ class CustomTextField extends StatefulWidget {
 class _CustomTextFieldState extends State<CustomTextField> {
   bool _obscureText = true;
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -71,7 +78,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       color: isDark ? Colors.blueGrey[400] : Colors.blueGrey[500],
                     ),
                     onPressed: () {
-                      setState(() {
+                      // updating the state so screen refreshes
+setState(() {
                         _obscureText = !_obscureText;
                       });
                     },

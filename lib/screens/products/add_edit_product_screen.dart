@@ -5,11 +5,14 @@ import '../../models/product.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 
+// making a class here
+// this screen shows a form to either add a new product or edit an existing one
 class AddEditProductScreen extends StatefulWidget {
   final Product? product;
 
   const AddEditProductScreen({Key? key, this.product}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<AddEditProductScreen> createState() => _AddEditProductScreenState();
 }
@@ -37,8 +40,10 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
 
   bool get _isEditMode => widget.product != null;
 
+  // overriding the default behaviour
   @override
-  void initState() {
+  // this runs when the screen first loads
+void initState() {
     super.initState();
     if (_isEditMode) {
       final p = widget.product!;
@@ -58,6 +63,7 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     }
   }
 
+  // overriding the default behaviour
   @override
   void dispose() {
     _nameController.dispose();
@@ -128,12 +134,16 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
     }
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       appBar: AppBar(
         title: Text(_isEditMode ? 'Edit Product' : 'Add New Product'),
       ),
@@ -198,7 +208,8 @@ class _AddEditProductScreenState extends State<AddEditProductScreen> {
                           }).toList(),
                           onChanged: (String? newValue) {
                             if (newValue != null) {
-                              setState(() {
+                              // updating the state so screen refreshes
+setState(() {
                                 _selectedCategory = newValue;
                               });
                             }

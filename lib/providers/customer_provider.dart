@@ -6,9 +6,12 @@ import '../models/customer.dart';
 ///
 /// This provider uses [ChangeNotifier] to alert listeners (UI components)
 /// whenever the list of customers is updated or a loading state changes.
+// making a class here
+// this class manages customer data and tells the UI to refresh when customers are added or deleted
 class CustomerProvider with ChangeNotifier {
   /// Internal list of all customers fetched from the database.
-  List<Customer> _customers = [];
+  // creating an empty list to store our data
+List<Customer> _customers = [];
   
   /// Indicates if an asynchronous database operation is currently in progress.
   bool _isLoading = false;
@@ -35,6 +38,7 @@ class CustomerProvider with ChangeNotifier {
   ///
   /// Sets [_isLoading] to true during the fetch and notifies listeners.
   /// It catches any exceptions to prevent app crashes and prints them to debug console.
+  // this function loads all customers from the database into our list
   Future<void> fetchCustomers() async {
     _isLoading = true;
     notifyListeners();

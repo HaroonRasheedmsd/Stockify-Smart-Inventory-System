@@ -4,9 +4,11 @@ import '../../providers/auth_provider.dart';
 import 'login_screen.dart';
 import '../dashboard/dashboard_screen.dart';
 
+// making a class here
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -15,8 +17,10 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
 
+  // overriding the default behaviour
   @override
-  void initState() {
+  // this runs when the screen first loads
+void initState() {
     super.initState();
     _controller = AnimationController(
       vsync: this,
@@ -46,17 +50,21 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     }
   }
 
+  // overriding the default behaviour
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       body: Container(
         width: double.infinity,
         height: double.infinity,

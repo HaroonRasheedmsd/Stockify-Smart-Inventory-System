@@ -9,9 +9,12 @@ import '../auth/login_screen.dart';
 import '../products/product_list_screen.dart';
 import '../customers/customer_list_screen.dart';
 
+// making a class here
+// this class represents the main dashboard screen with the bottom navigation bar
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
@@ -20,6 +23,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   int _currentIndex = 0;
   bool _isInit = true;
 
+  // overriding the default behaviour
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -32,13 +36,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   // Reload statistics
+  // function to refresh stats when user pulls down
+// this function reloads the products and customers to update the dashboard statistics
   Future<void> _refreshStats() async {
     await Provider.of<ProductProvider>(context, listen: false).fetchProducts();
+    if (!mounted) return;
     await Provider.of<CustomerProvider>(context, listen: false).fetchCustomers();
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final authProvider = Provider.of<AuthProvider>(context);
@@ -57,7 +67,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       'Customer Directory',
     ];
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       appBar: AppBar(
         title: Text(titles[_currentIndex]),
         actions: [
@@ -80,27 +91,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
             // Drawer Header
             UserAccountsDrawerHeader(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [theme.primaryColor, theme.colorScheme.secondary],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.white.withOpacity(0.9),
-                child: Icon(
-                  Icons.person,
-                  color: theme.primaryColor,
-                  size: 38,
-                ),
+                color: theme.primaryColor,
               ),
               accountName: Text(
-                authProvider.userName,
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                authProvider.userName.isNotEmpty ? authProvider.userName : 'Loading...',
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               ),
-              accountEmail: Text(
-                authProvider.userRole,
-                style: const TextStyle(color: Colors.white70),
+              accountEmail: Text(authProvider.userEmail),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: isDark ? Colors.grey[800] : Colors.white,
+                child: Text(
+                  authProvider.userName.isNotEmpty ? authProvider.userName[0].toUpperCase() : 'U',
+                  style: TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.bold,
+                    color: theme.primaryColor,
+                  ),
+                ),
               ),
             ),
             
@@ -155,7 +162,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         onTap: (index) {
-          setState(() {
+          // updating the state so screen refreshes
+setState(() {
             _currentIndex = index;
           });
         },
@@ -185,6 +193,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     required VoidCallback onTap,
     Color? color,
   }) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     return ListTile(
       leading: Icon(icon, color: color ?? theme.textTheme.bodyLarge?.color?.withOpacity(0.7)),

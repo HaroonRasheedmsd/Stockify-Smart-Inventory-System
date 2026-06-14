@@ -3,9 +3,12 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import '../models/product.dart';
 import '../models/customer.dart';
+import '../models/user.dart';
 
 /// A singleton helper class that manages SQLite database operations, including
 /// initialization, table creation, and CRUD operations.
+// making a class here
+// this class connects to our sqlite database and runs queries to save or get our data
 class DatabaseHelper {
   // Singleton instance of the DatabaseHelper class.
   static final DatabaseHelper instance = DatabaseHelper._init();
@@ -18,13 +21,15 @@ class DatabaseHelper {
 
   /// Gets the initialized database. If it's already open, returns it immediately.
   /// Otherwise, initializes and returns a new database connection.
-  Future<Database> get database async {
+  // getting the database instance here
+Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDB('stockify.db');
     return _database!;
   }
 
   /// Initializes the SQLite database file in the device's application document directory.
+  // this function creates the database file on the phone storage
   Future<Database> _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
@@ -38,6 +43,7 @@ class DatabaseHelper {
   }
 
   /// Creates all relational tables in the database during first-time initialization.
+  // this function runs SQL commands to create our tables for products, customers, and users
   Future _createDB(Database db, int version) async {
     const textType = 'TEXT NOT NULL';
     const integerType = 'INTEGER NOT NULL';
@@ -68,11 +74,25 @@ class DatabaseHelper {
       )
     ''');
 
+    // 3. Users Table
+    await db.execute('''
+      CREATE TABLE users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        fullName $textType,
+        email $textType UNIQUE,
+        password $textType,
+        createdAt $textType
+      )
+    ''');
+
+
+
     // Seed initial mock data for immediate UI rendering and testing.
     await _seedData(db);
   }
 
   /// Seeds the database with default customers and products.
+  // this function puts some dummy data in the database so the app is not empty at start
   Future<void> _seedData(Database db) async {
     // Insert Default Customers
     await db.insert('customers', {
@@ -119,13 +139,45 @@ class DatabaseHelper {
     });
   }
 
+  // ================= USERS & AUTH CRUD =================
+
+  Future<int> insertUser(User user) async {
+    final db = await instance.database;
+    return await db.insert('users', user.toMap());
+  }
+
+  Future<User?> authenticateUser(String email, String password) async {
+    final db = await instance.database;
+    final result = await db.query(
+      'users',
+      where: 'email = ? AND password = ?',
+      whereArgs: [email, password],
+    );
+    if (result.isNotEmpty) {
+      return User.fromMap(result.first);
+    }
+    return null;
+  }
+
+  Future<bool> checkEmailExists(String email) async {
+    final db = await instance.database;
+    final result = await db.query(
+      'users',
+      where: 'email = ?',
+      whereArgs: [email],
+    );
+    return result.isNotEmpty;
+  }
+
   // ================= PRODUCTS CRUD =================
 
+  // this function takes a product object and saves it into the products table
   Future<int> insertProduct(Product product) async {
     final db = await instance.database;
     return await db.insert('products', product.toMap());
   }
 
+  // this function gets all products from the database and returns them as a list
   Future<List<Product>> queryAllProducts() async {
     final db = await instance.database;
     final result = await db.query('products', orderBy: 'name ASC');

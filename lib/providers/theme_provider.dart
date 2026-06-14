@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Provider class that manages the light and dark theme mode state of the application.
 /// It uses SharedPreferences to persist the theme selection across application restarts.
+// making a class here
+// this class manages whether the app is in dark mode or light mode
 class ThemeProvider with ChangeNotifier {
   // Private variable tracking whether dark mode is currently active.
   bool _isDarkMode = false;

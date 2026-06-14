@@ -6,9 +6,12 @@ import '../models/product.dart';
 ///
 /// This provider handles loading products from the database, filtering them
 /// by search queries or categories, and notifying the UI of any state changes.
+// making a class here
+// this class acts as a middleman between the UI and database for products, and it updates the screen when data changes
 class ProductProvider with ChangeNotifier {
   /// Internal list of all products fetched from the database.
-  List<Product> _products = [];
+  // creating an empty list to store our data
+List<Product> _products = [];
   
   /// Loading state indicator. True when a database fetch is active.
   bool _isLoading = false;
@@ -61,6 +64,7 @@ class ProductProvider with ChangeNotifier {
   }
 
   /// Fetches the latest product data from the SQLite database.
+  // this function asks the database for all products and saves them in memory, then tells the screen to update
   Future<void> fetchProducts() async {
     _isLoading = true;
     notifyListeners();
@@ -75,6 +79,7 @@ class ProductProvider with ChangeNotifier {
   }
 
   /// Updates the search string and triggers a UI rebuild to show filtered results.
+  // this function updates what the user is searching for and updates the screen
   void setSearchQuery(String query) {
     _searchQuery = query;
     notifyListeners();
@@ -87,6 +92,7 @@ class ProductProvider with ChangeNotifier {
   }
 
   /// Adds a new product to the database and refreshes the local list.
+  // this function adds a new product to database and then refreshes our list
   Future<bool> addProduct(Product product) async {
     try {
       await DatabaseHelper.instance.insertProduct(product);
@@ -130,5 +136,45 @@ class ProductProvider with ChangeNotifier {
     } catch (_) {
       return null;
     }
+  }
+
+  // ================= SELL PRODUCT =================
+
+  /// Sells a product, deducting its quantity and updating the database.
+  // this function reduces the quantity of a product when we sell it and updates the database
+  Future<bool> sellProduct(int productId, int quantityToSell) async {
+    final productIndex = _products.indexWhere((p) => p.id == productId);
+    if (productIndex == -1) return false;
+
+    final product = _products[productIndex];
+
+    if (quantityToSell <= 0 || quantityToSell > product.quantity) {
+      return false; // Invalid quantity
+    }
+
+    // Calculate new quantity
+    final newQuantity = product.quantity - quantityToSell;
+
+    // Create updated product
+    final updatedProduct = Product(
+      id: product.id,
+      name: product.name,
+      barcode: product.barcode,
+      category: product.category,
+      purchasePrice: product.purchasePrice,
+      salePrice: product.salePrice,
+      quantity: newQuantity,
+      rackLocation: product.rackLocation,
+      description: product.description,
+    );
+
+    // Save to DB
+    final dbHelper = DatabaseHelper.instance;
+    await dbHelper.updateProduct(updatedProduct);
+
+    // Update state
+    await fetchProducts();
+    
+    return true;
   }
 }

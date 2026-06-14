@@ -8,6 +8,8 @@ import 'screens/auth/splash_screen.dart';
 import 'utils/theme_constants.dart';
 
 /// Entry point of the Stockify Smart Inventory & POS application.
+// main function where the app starts
+// the main function starts the app and sets up all our providers for state management
 void main() {
   // Ensure that Flutter binding is initialized. This is required because we run
   // asynchronous initialization code (like SharedPreferences and SQLite) before calling runApp.
@@ -34,11 +36,15 @@ void main() {
 }
 
 /// The root Widget of the application that sets up themes, titles, and routing.
+// making a class here
+// this is the root widget of the application that sets the theme and opening screen
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
     // Listen to the ThemeProvider to dynamically adjust theme modes (Light vs Dark).
     final themeProvider = Provider.of<ThemeProvider>(context);
 

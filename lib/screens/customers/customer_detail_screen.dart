@@ -1,21 +1,27 @@
 import 'package:flutter/material.dart';
 import '../../models/customer.dart';
 
+// making a class here
 class CustomerDetailScreen extends StatefulWidget {
   final Customer customer;
 
   const CustomerDetailScreen({Key? key, required this.customer}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<CustomerDetailScreen> createState() => _CustomerDetailScreenState();
 }
 
 class _CustomerDetailScreenState extends State<CustomerDetailScreen> {
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       appBar: AppBar(
         title: Text(widget.customer.name),
       ),

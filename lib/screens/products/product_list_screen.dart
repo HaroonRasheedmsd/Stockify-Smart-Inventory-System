@@ -5,9 +5,12 @@ import '../../providers/product_provider.dart';
 import 'add_edit_product_screen.dart';
 import 'product_detail_screen.dart';
 
+// making a class here
+// this class shows the list of all products in the inventory with a search bar and category filters
 class ProductListScreen extends StatefulWidget {
   const ProductListScreen({Key? key}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<ProductListScreen> createState() => _ProductListScreenState();
 }
@@ -15,14 +18,17 @@ class ProductListScreen extends StatefulWidget {
 class _ProductListScreenState extends State<ProductListScreen> {
   final _searchController = TextEditingController();
 
+  // overriding the default behaviour
   @override
-  void initState() {
+  // this runs when the screen first loads
+void initState() {
     super.initState();
     // Pre-populate search query if any
     final query = Provider.of<ProductProvider>(context, listen: false).searchQuery;
     _searchController.text = query;
   }
 
+  // overriding the default behaviour
   @override
   void dispose() {
     _searchController.dispose();
@@ -48,7 +54,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
             onPressed: () async {
               Navigator.of(ctx).pop();
               final success = await Provider.of<ProductProvider>(context, listen: false).removeProduct(id);
-              if (success && mounted) {
+              if (success && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Product deleted successfully!')),
                 );
@@ -61,14 +67,18 @@ class _ProductListScreenState extends State<ProductListScreen> {
     );
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final productProvider = Provider.of<ProductProvider>(context);
     final currencyFormatter = NumberFormat.currency(symbol: 'Rs. ', decimalDigits: 0);
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       body: Column(
         children: [
           // Search & Filter header

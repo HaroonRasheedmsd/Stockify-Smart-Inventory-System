@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
+// making a class here
 class DashboardCard extends StatelessWidget {
-  final String title;
-  final String value;
+  // declaring a string variable
+final String title;
+  // declaring a string variable
+final String value;
   final IconData icon;
   final Color color;
   final String? subtitle;
@@ -18,8 +21,11 @@ class DashboardCard extends StatelessWidget {
     required this.onTap,
   }) : super(key: key);
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 

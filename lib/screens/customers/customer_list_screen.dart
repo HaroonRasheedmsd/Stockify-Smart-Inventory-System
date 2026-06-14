@@ -6,9 +6,12 @@ import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 import 'customer_detail_screen.dart';
 
+// making a class here
+// this class shows the directory of all our customers
 class CustomerListScreen extends StatefulWidget {
   const CustomerListScreen({Key? key}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<CustomerListScreen> createState() => _CustomerListScreenState();
 }
@@ -16,6 +19,7 @@ class CustomerListScreen extends StatefulWidget {
 class _CustomerListScreenState extends State<CustomerListScreen> {
   final _searchController = TextEditingController();
 
+  // overriding the default behaviour
   @override
   void dispose() {
     _searchController.dispose();
@@ -23,6 +27,7 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
   }
 
   void _openAddCustomerSheet(BuildContext context, {Customer? customer}) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     
@@ -117,7 +122,7 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
                       success = await provider.addCustomer(newCust);
                     }
 
-                    if (success && mounted) {
+                    if (success && context.mounted && ctx.mounted) {
                       Navigator.of(ctx).pop();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -153,7 +158,7 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
             onPressed: () async {
               Navigator.of(ctx).pop();
               final success = await Provider.of<CustomerProvider>(context, listen: false).removeCustomer(id);
-              if (success && mounted) {
+              if (success && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Customer profile deleted.')),
                 );
@@ -166,13 +171,17 @@ class _CustomerListScreenState extends State<CustomerListScreen> {
     );
   }
 
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final provider = Provider.of<CustomerProvider>(context);
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       appBar: AppBar(
         title: const Text('Customers Directory'),
       ),

@@ -4,18 +4,24 @@ import 'package:intl/intl.dart';
 import '../../providers/product_provider.dart';
 import 'add_edit_product_screen.dart';
 
+// making a class here
 class ProductDetailScreen extends StatefulWidget {
-  final int productId;
+  // declaring an int variable
+final int productId;
 
   const ProductDetailScreen({Key? key, required this.productId}) : super(key: key);
 
+  // overriding the default behaviour
   @override
   State<ProductDetailScreen> createState() => _ProductDetailScreenState();
 }
 
 class _ProductDetailScreenState extends State<ProductDetailScreen> {
+  // overriding the default behaviour
   @override
-  Widget build(BuildContext context) {
+  // building the ui screen here
+Widget build(BuildContext context) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final productProvider = Provider.of<ProductProvider>(context);
@@ -23,7 +29,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final currencyFormatter = NumberFormat.currency(symbol: 'Rs. ', decimalDigits: 0);
 
     if (product == null) {
-      return Scaffold(
+      // returning a scaffold for the page structure
+return Scaffold(
         appBar: AppBar(title: const Text('Product Detail')),
         body: const Center(child: Text('Product not found!')),
       );
@@ -34,10 +41,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final marginPercent = product.purchasePrice > 0 ? (profit / product.purchasePrice) * 100 : 0.0;
     final isLowStock = product.quantity <= 10;
 
-    return Scaffold(
+    // returning a scaffold for the page structure
+return Scaffold(
       appBar: AppBar(
         title: const Text('Product Details'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.point_of_sale),
+            onPressed: () => _showSellDialog(context, productProvider, product),
+            tooltip: 'Sell Product',
+          ),
           IconButton(
             icon: const Icon(Icons.edit_outlined),
             onPressed: () {
@@ -46,7 +59,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   builder: (_) => AddEditProductScreen(product: product),
                 ),
               ).then((_) {
-                setState(() {});
+                // updating the state so screen refreshes
+setState(() {});
               });
             },
             tooltip: 'Edit Product',
@@ -252,6 +266,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     required IconData icon,
     Color? valueColor,
   }) {
+    // getting the current theme to use colors
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -299,5 +314,82 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       default:
         return Icons.widgets_outlined;
     }
+  }
+
+  void _showSellDialog(BuildContext context, ProductProvider provider, product) {
+    final qtyController = TextEditingController(text: '1');
+    final formKey = GlobalKey<FormState>();
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: const Text('Sell Product'),
+          content: Form(
+            key: formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('Available Stock: ${product.quantity}'),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: qtyController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Quantity to Sell',
+                    border: OutlineInputBorder(),
+                  ),
+                  validator: (val) {
+                    if (val == null || val.isEmpty) return 'Enter quantity';
+                    final qty = int.tryParse(val);
+                    if (qty == null || qty <= 0) return 'Must be > 0';
+                    if (qty > product.quantity) return 'Not enough stock';
+                    return null;
+                  },
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                if (formKey.currentState!.validate()) {
+                  final qtyToSell = int.parse(qtyController.text);
+                  final totalAmount = qtyToSell * product.salePrice;
+                  
+                  final success = await provider.sellProduct(product.id!, qtyToSell);
+                  
+                  if (!context.mounted || !ctx.mounted) return;
+                  Navigator.of(ctx).pop();
+
+                  if (success) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Sale Successful! Total: Rs. ${totalAmount.toStringAsFixed(2)}'),
+                        backgroundColor: Colors.green,
+                      ),
+                    );
+                    // updating the state so screen refreshes
+setState(() {});
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Sale Failed.'),
+                        backgroundColor: Colors.red,
+                      ),
+                    );
+                  }
+                }
+              },
+              child: const Text('Confirm Sale'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }
